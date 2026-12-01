@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENDYYY · Set up your assistant</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --verde: #25d366; --tinta: #111b21; --gris: #667781; --fondo: #f4f1ea; --borde: #e3ded3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--tinta); background: var(--fondo); line-height: 1.5; }
+  .envoltura { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  .marca { font-weight: 800; letter-spacing: .04em; font-size: 20px; margin-bottom: 8px; }
+  .marca b { color: var(--verde); }
+  h1 { font-size: 32px; margin: 10px 0 6px; }
+  .sub { color: #3b4a54; margin: 0 0 24px; }
+  .rejilla { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: start; }
+  fieldset { background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 18px; margin: 0 0 16px; }
+  legend { font-weight: 800; padding: 0 6px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid #cfd6d2; border-radius: 10px; background: #fff; }
+  textarea { min-height: 64px; }
+  .fila { display: grid; gap: 8px; align-items: end; }
+  .fila.servicio { grid-template-columns: 1fr 90px 100px 34px; }
+  .fila.faq { grid-template-columns: 1fr 1.6fr 34px; }
+  .fila.dia { grid-template-columns: 90px 1fr 1fr 1fr 1fr; font-size: 14px; }
+  .fila + .fila { margin-top: 8px; }
+  .quitar { border: 0; background: #f1ecec; border-radius: 8px; height: 38px; cursor: pointer; }
+  .mas { margin-top: 10px; border: 1px dashed #9fb5aa; background: transparent; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .ayuda { font-size: 13px; color: var(--gris); margin: 4px 0 0; }
+  .boton { background: var(--verde); color: #04210f; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 20px; font-size: 16px; cursor: pointer; }
+  .lado { position: sticky; top: 16px; }
+  .telefono { background: #0b141a; border-radius: 30px; padding: 10px; }
+  .pantalla { border-radius: 22px; overflow: hidden; background: #efeae2; display: flex; flex-direction: column; height: 520px; }
+  .barra { background: #008069; color: #fff; padding: 11px 14px; font-weight: 700; }
+  .chat { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .burbuja { max-width: 84%; padding: 7px 10px; border-radius: 8px; font-size: 14px; white-space: pre-wrap; box-shadow: 0 1px .5px rgba(0,0,0,.13); }
+  .ella { background: #fff; align-self: flex-start; } .yo { background: #d9fdd3; align-self: flex-end; } .aviso { align-self: center; background: #fff3c4; font-size: 12.5px; }
+  form.entrada { display: flex; gap: 8px; padding: 8px 10px 10px; }
+  form.entrada input { border-radius: 999px; border: 0; }
+  form.entrada button { width: 42px; border: 0; border-radius: 50%; background: #008069; color: #fff; cursor: pointer; }
+  .errores { background: #fff0f0; border: 1px solid #f2c4c4; border-radius: 12px; padding: 10px 14px; color: #8a1f1f; font-size: 14px; display: none; }
+  .resultado { display: none; background: #fff; border: 2px solid var(--verde); border-radius: 16px; padding: 18px; margin-top: 16px; }
+  .resultado textarea { font-family: ui-monospace, Menlo, monospace; font-size: 12px; min-height: 120px; }
+  @media (max-width: 900px) { .rejilla { grid-template-columns: 1fr; } .lado { position: static; } }
+  .condiciones { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #3b4a54; background: #fff; border: 1px solid #e3ded3; border-radius: 12px; padding: 12px 14px; margin: 14px 0 6px; cursor: pointer; }
+  .condiciones input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <div class="marca">AGEND<b>YYY</b></div>
+  <h1>Set up your WhatsApp assistant</h1>
+  <p class="sub">Fill this in with your real details. Your assistant on the right updates as you type: try it like a client would. When you're happy, press <b>Finish</b> and paste the code in our Fiverr chat. Nothing you type here is sent anywhere until you paste it.</p>
+
+  <div class="rejilla">
+    <form id="datos" autocomplete="off">
+      <fieldset>
+        <legend>Your business</legend>
+        <label for="nombre">Business name (as clients know it)</label>
+        <input id="nombre" required placeholder="Bright Smile Dental">
+        <label for="idioma">Language of the assistant</label>
+        <select id="idioma"><option value="en">English</option><option value="es">Spanish</option></select>
+        <label for="zona">Time zone</label>
+        <select id="zona"></select>
+        <label for="direccion">Address (and a map link, if you want)</label>
+        <input id="direccion" placeholder="120 Main St, Suite 4 · https://maps.google.com/?q=...">
+        <label for="dueno">Your mobile for "talk to a person" notices (WhatsApp, with country code, numbers only)</label>
+        <input id="dueno" inputmode="numeric" placeholder="15551234567">
+      </fieldset>
+
+      <fieldset>
+        <legend>Opening hours</legend>
+        <p class="ayuda">Up to two time ranges per day (for a lunch break). Leave a day empty if you're closed.</p>
+        <div id="dias"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Services</legend>
+        <p class="ayuda">How long each one takes decides which times can be booked.</p>
+        <div id="servicios"></div>
+        <button type="button" class="mas" id="mas-servicio">+ Add a service</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Questions people always ask</legend>
+        <p class="ayuda">Words that show up in the question (comma-separated) and your answer, exactly as you want it sent.</p>
+        <div id="faqs"></div>
+        <button type="button" class="mas" id="mas-faq">+ Add a question</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Booking rules</legend>
+        <label for="aviso">Minimum notice before a booking</label>
+        <select id="aviso"><option value="60">1 hour</option><option value="120" selected>2 hours</option><option value="240">4 hours</option><option value="1440">1 day</option></select>
+        <label for="paso">Offer times every</label>
+        <select id="paso"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option></select>
+        <label for="calendario">Google Calendar to book into (its email, usually your Gmail)</label>
+        <input id="calendario" type="email" placeholder="clinic@gmail.com">
+        <p class="ayuda">We'll ask you to share it with our assistant account later, with "Make changes to events". No password needed.</p>
+      </fieldset>
+
+      <label class="condiciones"><input type="checkbox" id="acepto"> <span>I understand that the assistant runs on AGENDYYY's server and stays on while my Fiverr order is in good standing (a cancelled, refunded or charged-back order switches it off); the setup covers <b>one business and one WhatsApp number</b>; changes are included as my package says; and the software and server are not handed over: I get the working assistant, not the code.</span></label>
+      <div class="errores" id="errores"></div>
+      <button class="boton" id="terminar">Finish</button>
+      <div class="resultado" id="resultado">
+        <strong>Done. Copy this and paste it in our Fiverr chat:</strong>
+        <textarea id="codigo" readonly></textarea>
+        <button type="button" class="boton" id="copiar">Copy</button>
+      </div>
+    </form>
+
+    <div class="lado">
+      <div class="telefono"><div class="pantalla">
+        <div class="barra" id="barra">Your assistant</div>
+        <div class="chat" id="chat"></div>
+        <form class="entrada" id="entrada"><input id="texto" placeholder="Try it: hi, book, a question…"><button>➤</button></form>
+      </div></div>
+      <p class="ayuda">The test calendar here is empty; the real one uses your Google Calendar.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { responder, validarConfig } from './kit/bot.mjs';
+
+const $ = (id) => document.getElementById(id);
+const DIAS = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thursday'], ['5', 'Friday'], ['6', 'Saturday'], ['0', 'Sunday']];
+
+// Zonas horarias, con la del visitante elegida.
+const propia = Intl.DateTimeFormat().resolvedOptions().timeZone;
+for (const z of Intl.supportedValuesOf('timeZone')) $('zona').add(new Option(z.replaceAll('_', ' '), z, false, z === propia));
+
+for (const [d, nombre] of DIAS) {
+  const f = document.createElement('div');
+  f.className = 'fila dia';
+  const abierto = d !== '0';
+  const sab = d === '6';
+  f.innerHTML = `<span>${nombre}</span>
+    <input type="time" data-d="${d}" data-i="0" value="${abierto ? '09:00' : ''}"><input type="time" data-d="${d}" data-i="1" value="${abierto ? (sab ? '13:00' : '13:00') : ''}">
+    <input type="time" data-d="${d}" data-i="2" value="${abierto && !sab ? '14:00' : ''}"><input type="time" data-d="${d}" data-i="3" value="${abierto && !sab ? '18:00' : ''}">`;
+  $('dias').append(f);
+}
+
+function filaServicio(n = '', m = 30, p = '') {
+  const f = document.createElement('div');
+  f.className = 'fila servicio';
+  f.innerHTML = `<input placeholder="Service name" value="${n}"><input type="number" min="5" max="480" step="5" value="${m}" title="minutes"><input placeholder="Price" value="${p}"><button type="button" class="quitar" title="Remove">✕</button>`;
+  f.querySelector('.quitar').onclick = () => { f.remove(); actualizar(); };
+  $('servicios').append(f);
+}
+function filaFaq(k = '', a = '') {
+  const f = document.createElement('div');
+  f.className = 'fila faq';
+  f.innerHTML = `<input placeholder="parking, park" value="${k}"><textarea placeholder="Your answer">${a}</textarea><button type="button" class="quitar" title="Remove">✕</button>`;
+  f.querySelector('.quitar').onclick = () => { f.remove(); actualizar(); };
+  $('faqs').append(f);
+}
+filaServicio('', 30, '');
+filaFaq();
+$('mas-servicio').onclick = () => filaServicio();
+$('mas-faq').onclick = () => filaFaq();
+
+function config() {
+  const hours = {};
+  for (const [d] of DIAS) {
+    const v = [...document.querySelectorAll(`input[data-d="${d}"]`)].map((x) => x.value);
+    const tramos = [];
+    if (v[0] && v[1]) tramos.push([v[0], v[1]]);
+    if (v[2] && v[3]) tramos.push([v[2], v[3]]);
+    if (tramos.length) hours[d] = tramos;
+  }
+  const services = [...$('servicios').children].map((f) => { const [n, m, p] = f.querySelectorAll('input'); return { name: n.value.trim(), minutes: Number(m.value), price: p.value.trim() }; }).filter((s) => s.name);
+  const faqs = [...$('faqs').children].map((f) => ({ keywords: f.querySelector('input').value.split(',').map((x) => x.trim()).filter(Boolean), answer: f.querySelector('textarea').value.trim() })).filter((x) => x.keywords.length || x.answer);
+  const en = $('idioma').value === 'en';
+  const resumen = DIAS.filter(([d]) => hours[d]).map(([d, n]) => `${(en ? n : { Monday: 'Lun', Tuesday: 'Mar', Wednesday: 'Mié', Thursday: 'Jue', Friday: 'Vie', Saturday: 'Sáb', Sunday: 'Dom' }[n]).slice(0, 3)} ${hours[d].map((t) => t.join('–')).join(', ')}`).join(' · ');
+  return {
+    businessName: $('nombre').value.trim(), language: $('idioma').value, timezone: $('zona').value,
+    address: $('direccion').value.trim(), hoursText: resumen, hours, services, faqs,
+    slotStepMinutes: Number($('paso').value), minNoticeMinutes: Number($('aviso').value),
+    daysShown: 6, maxSlotsShown: 8, humanPauseHours: 12,
+    ownerPhone: $('dueno').value.replace(/\D/g, ''), testPhones: $('dueno').value ? [$('dueno').value.replace(/\D/g, '')] : [],
+    reminderTemplate: 'appointment_reminder', live: false,
+    calendarEmail: $('calendario').value.trim(),
+  };
+}
+
+// La prueba del costado: el mismo asistente con lo que va escrito, sobre un calendario vacío.
+let memoria = { conversaciones: {}, citas: [] };
+const eventos = [];
+const calendario = {
+  async ocupado(a, b) { return eventos.filter((e) => e.start < b && e.end > a); },
+  async crear(e) { eventos.push({ id: `e${eventos.length}`, start: e.inicio, end: e.fin }); return `e${eventos.length - 1}`; },
+  async borrar(id) { const i = eventos.findIndex((e) => e.id === id); if (i >= 0) eventos.splice(i, 1); },
+};
+function burbuja(t, q) {
+  const b = document.createElement('div');
+  b.className = `burbuja ${q}`;
+  b.innerHTML = t.replace(/[&<>]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[x]).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  $('chat').append(b);
+  $('chat').scrollTop = 1e9;
+}
+async function probar(texto) {
+  const c = { ...config(), businessName: config().businessName || 'Your business' };
+  if (!c.services.length) c.services = [{ name: 'Appointment', minutes: 30, price: '' }];
+  burbuja(texto, 'yo');
+  if (!Object.keys(c.hours).length) return burbuja('(Add your opening hours to try bookings.)', 'aviso');
+  const salida = await responder({ tel: 'prueba', texto, c: { ...c, ownerPhone: 'dueño' }, memoria, calendario });
+  for (const s of salida) burbuja(s.a === 'prueba' ? s.texto : '📲 You get a notice on your phone', s.a === 'prueba' ? 'ella' : 'aviso');
+  if (memoria.conversaciones.prueba?.pausaHasta) memoria.conversaciones.prueba.pausaHasta = Date.now() + 3000;
+}
+function actualizar() {
+  $('barra').textContent = $('nombre').value.trim() || 'Your assistant';
+  memoria = { conversaciones: {}, citas: [] };
+}
+$('datos').addEventListener('input', actualizar);
+$('entrada').addEventListener('submit', (e) => { e.preventDefault(); const t = $('texto').value; $('texto').value = ''; if (t.trim()) probar(t); });
+
+$('terminar').addEventListener('click', (e) => {
+  e.preventDefault();
+  const c = config();
+  const problemas = validarConfig(c);
+  if (!c.calendarEmail) problemas.push('Add the Google Calendar email');
+  if (!c.ownerPhone) problemas.push('Add your mobile number for notices');
+  if (!$('acepto').checked) problemas.push('Tick the box above to accept how the service works');
+  else c.acceptedTerms = new Date().toISOString();
+  if (problemas.length) {
+    // validarConfig habla en español (lo usa también la estación): al cliente se le muestra en inglés.
+    const EN = [[/^falta businessName$/, 'Add your business name'], [/^falta timezone$/, 'Pick your time zone'], [/^timezone inválida.*/, 'Pick your time zone'],
+      [/^falta al menos un servicio$/, 'Add at least one service'], [/^servicio (\d+) sin nombre$/, 'Service $1 needs a name'], [/^servicio (\d+): minutos entre 5 y 480$/, 'Service $1: minutes between 5 and 480'],
+      [/^falta el horario.*/, 'Add your opening hours'], [/^hours.*/, 'Check your opening hours (opening before closing)'], [/^pregunta (\d+): .*/, 'Question $1 needs keywords and an answer'],
+      [/^ownerPhone: .*/, 'Mobile for notices: numbers only, with country code, no "+"'], [/^testPhones: .*/, 'Mobile for notices: numbers only, with country code, no "+"'], [/^language .*/, 'Pick a language']];
+    const ingles = (t) => { for (const [r, x] of EN) if (r.test(t)) return t.replace(r, x); return t; };
+    $('errores').style.display = 'block';
+    $('errores').textContent = `Please fix: ${[...new Set(problemas.map(ingles))].join(' · ')}`;
+    return;
+  }
+  $('errores').style.display = 'none';
+  // Texto plano y corto para pegarlo en el chat: el JSON en base64 no se rompe al copiarlo.
+  const codigo = `AGENDYYY-SETUP:${btoa(unescape(encodeURIComponent(JSON.stringify(c))))}`;
+  $('codigo').value = codigo;
+  $('resultado').style.display = 'block';
+  $('resultado').scrollIntoView({ behavior: 'smooth' });
+});
+$('copiar').onclick = async () => { await navigator.clipboard.writeText($('codigo').value); $('copiar').textContent = 'Copied ✓'; };
+actualizar();
+probar('hi');
+</script>
+</body>
+</html>
