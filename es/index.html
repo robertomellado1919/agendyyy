@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot de WhatsApp para agendar horas en clínicas · AGENDYYY</title>
+<meta name="description" content="Tus pacientes escriben por WhatsApp y el asistente responde al instante, agenda en tu Google Calendar solo en horas libres y manda el recordatorio el día antes. Pruébalo aquí mismo.">
+<meta property="og:title" content="Chatbot de WhatsApp para agendar horas en clínicas · AGENDYYY">
+<meta property="og:description" content="Tus pacientes escriben por WhatsApp y el asistente responde al instante, agenda en tu Google Calendar solo en horas libres y manda el recordatorio el día antes. Pruébalo aquí mismo.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://robertomellado1919.github.io/agendyyy/">
+<link rel="alternate" hreflang="es" href="https://robertomellado1919.github.io/agendyyy/es/">
+<link rel="alternate" hreflang="x-default" href="https://robertomellado1919.github.io/agendyyy/">
+<link rel="canonical" href="https://robertomellado1919.github.io/agendyyy/es/">
+<style>
+  :root { --verde: #25d366; --oscuro: #0b141a; --tinta: #111b21; --gris: #667781; --fondo: #f4f1ea; --borde: #e3ded3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--tinta); background: var(--fondo); line-height: 1.5; }
+  a { color: inherit; }
+  .envoltura { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .marca { font-weight: 800; letter-spacing: .04em; font-size: 20px; }
+  .marca b { color: var(--verde); }
+  .lenguas { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+  .lenguas a { text-decoration: none; color: var(--gris); }
+  .lenguas a[aria-current] { color: var(--tinta); font-weight: 700; }
+  .boton { display: inline-block; background: var(--verde); color: #04210f; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; font-size: 16px; }
+  .boton.claro { background: transparent; border: 2px solid var(--tinta); color: var(--tinta); }
+  .portada { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(transparent 62%, #b9f5cf 62%); }
+  .bajada { font-size: 19px; color: #3b4a54; margin: 0 0 26px; max-width: 34em; }
+  .cifras { display: flex; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
+  .cifras div { font-size: 14px; color: var(--gris); }
+  .cifras strong { display: block; font-size: 26px; color: var(--tinta); }
+  /* teléfono */
+  .telefono { background: var(--oscuro); border-radius: 36px; padding: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); max-width: 380px; margin: 0 auto; width: 100%; }
+  .pantalla { border-radius: 26px; overflow: hidden; background: #efeae2; display: flex; flex-direction: column; height: 600px; }
+  .barra { background: #008069; color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #008069; display: grid; place-items: center; font-weight: 800; }
+  .barra small { display: block; opacity: .8; font-size: 12px; }
+  .chat { flex: 1; overflow-y: auto; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .burbuja { max-width: 82%; padding: 7px 10px 6px; border-radius: 8px; font-size: 14.5px; white-space: pre-wrap; box-shadow: 0 1px .5px rgba(0,0,0,.13); }
+  .burbuja.ella { background: #fff; align-self: flex-start; border-top-left-radius: 0; }
+  .burbuja.yo { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 0; }
+  .burbuja.aviso { align-self: center; background: #fff3c4; font-size: 12.5px; }
+  .escribiendo { align-self: flex-start; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--gris); }
+  .atajos { display: flex; gap: 6px; padding: 6px 10px 0; flex-wrap: wrap; background: #efeae2; }
+  .atajos button { border: 1px solid #c9d6cf; background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer; }
+  form.entrada { display: flex; gap: 8px; padding: 8px 10px 12px; background: #efeae2; }
+  form.entrada input { flex: 1; border: 0; border-radius: 999px; padding: 11px 14px; font-size: 15px; outline: none; }
+  form.entrada button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #008069; color: #fff; font-size: 18px; cursor: pointer; }
+  .pie-demo { text-align: center; font-size: 13px; color: var(--gris); margin-top: 12px; }
+  /* «Try the live demo»: lleva la mirada al teléfono y al campo de escribir */
+  .pantalla { position: relative; }
+  .telefono.llamado { animation: anillo 1.1s ease-out 3; }
+  @keyframes anillo { 0% { box-shadow: 0 30px 60px -20px rgba(0,0,0,.45), 0 0 0 0 rgba(37,211,102,.75); transform: scale(1); } 30% { transform: scale(1.025); } 100% { box-shadow: 0 30px 60px -20px rgba(0,0,0,.45), 0 0 0 26px rgba(37,211,102,0); transform: scale(1); } }
+  form.entrada.llamado input { animation: sacudir .55s ease-in-out 2 .35s, brillo 1.2s ease-in-out 4 .35s; }
+  @keyframes sacudir { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+  @keyframes brillo { 0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } 50% { box-shadow: 0 0 0 4px rgba(37,211,102,.85); } }
+  .guia { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); background: var(--tinta); color: #fff; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 8px 20px -6px rgba(0,0,0,.5); pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 2; }
+  .guia::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--tinta); }
+  .guia.ver { opacity: 1; animation: saltar .9s ease-in-out infinite; }
+  @keyframes saltar { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -8px); } }
+  @media (prefers-reduced-motion: reduce) { .telefono.llamado, form.entrada.llamado input, .guia.ver { animation: none; } form.entrada.llamado input { box-shadow: 0 0 0 3px var(--verde); } }
+  section { padding: 60px 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0 0 10px; letter-spacing: -.01em; }
+  .sub { color: #3b4a54; margin: 0 0 30px; font-size: 17px; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 18px; padding: 22px; }
+  .tarjeta h3 { margin: 0 0 6px; font-size: 19px; }
+  .tarjeta p { margin: 0; color: #3b4a54; }
+  .numero { width: 34px; height: 34px; border-radius: 50%; background: var(--verde); color: #04210f; font-weight: 800; display: grid; place-items: center; margin-bottom: 12px; }
+  .paquete { display: flex; flex-direction: column; }
+  .paquete.destacado { border: 2px solid var(--verde); position: relative; }
+  .paquete.destacado::before { content: "El más elegido"; position: absolute; top: -12px; left: 22px; background: var(--verde); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .precio { font-size: 40px; font-weight: 800; margin: 6px 0 2px; }
+  .paquete ul { padding-left: 18px; margin: 14px 0 20px; color: #3b4a54; flex: 1; }
+  .paquete li { margin-bottom: 6px; }
+  .nichos { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nichos a { text-decoration: none; color: inherit; }
+  .nichos span { background: #fff; border: 1px solid var(--borde); padding: 8px 14px; border-radius: 999px; }
+  details { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 0; color: #3b4a54; }
+  .cierre { background: var(--tinta); color: #fff; border-radius: 26px; padding: 44px; text-align: center; margin-bottom: 60px; }
+  .cierre p { color: #c7d0d6; }
+  footer { padding: 0 0 40px; color: var(--gris); font-size: 14px; text-align: center; }
+  @media (max-width: 860px) { .portada, .tres { grid-template-columns: 1fr; } .pantalla { height: 540px; } }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header>
+    <div class="marca">AGEND<b>YYY</b></div>
+    <nav class="lenguas" aria-label="Idioma"><a href="../" hreflang="en" lang="en">English</a><a href="./" aria-current="page" hreflang="es" lang="es">Español</a></nav>
+    <a class="boton claro" href="#packages">Ver paquetes</a>
+  </header>
+
+  <div class="portada">
+    <div>
+      <h1>Tu WhatsApp <span>responde solo</span> y llena tu agenda.</h1>
+      <p class="bajada">Para clínicas, salones, barberías y estudios que viven de WhatsApp. Pacientes y clientes reciben respuesta en segundos, de día o de noche, eligen una hora libre de tu calendario real y reciben un recordatorio el día antes, para que menos de ellos olviden asistir.</p>
+      <a class="boton" href="#demo" id="probar">Probar la demo →</a>
+      <div class="cifras">
+        <div><strong>24/7</strong>responde, también a las 11 de la noche</div>
+        <div><strong>~2 min</strong>para agendar, sin llamar</div>
+        <div><strong>1 día</strong>antes: recordatorio automático</div>
+      </div>
+    </div>
+
+    <div id="demo">
+      <div class="telefono">
+        <div class="pantalla">
+          <div class="barra"><div class="avatar">C</div><div><strong id="nombre-negocio">Clínica Dental Sonrisa</strong><small>cuenta de empresa · demo</small></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="atajos" id="atajos"></div>
+          <div class="guia" id="guia" aria-hidden="true">Escribe aquí, como en un chat ↓</div>
+          <form class="entrada" id="entrada" autocomplete="off">
+            <input id="texto" placeholder="Escribe un mensaje" aria-label="Mensaje">
+            <button aria-label="Enviar">➤</button>
+          </form>
+        </div>
+      </div>
+      <p class="pie-demo">Este es el asistente real, funcionando en tu navegador con un calendario de prueba. <a href="#" id="idioma">See it in English</a></p>
+    </div>
+  </div>
+</div>
+
+<section style="background:#fff">
+  <div class="envoltura">
+    <h2>Qué hace</h2>
+    <p class="sub">Tres tareas que tu recepción hace todo el día, resueltas por WhatsApp sin que nadie tenga que atender el teléfono.</p>
+    <div class="tres">
+      <div class="tarjeta"><h3>Responde las preguntas de siempre</h3><p>Precios, horarios, dirección, convenios, estacionamiento, formas de pago. Tus respuestas, con tus palabras, enviadas en segundos.</p></div>
+      <div class="tarjeta"><h3>Agenda en tu calendario</h3><p>Solo muestra horas realmente libres en tu Google Calendar, vuelve a revisar antes de guardar y nunca agenda dos citas a la misma hora.</p></div>
+      <div class="tarjeta"><h3>Recuerda y cancela</h3><p>Un recordatorio el día antes. Si no pueden ir, escriben «cancelar» y la hora queda libre para otra persona.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="envoltura">
+    <h2>Cómo se instala</h2>
+    <p class="sub">Sigues usando tu calendario como lo haces hoy.</p>
+    <div class="tres">
+      <div class="tarjeta"><div class="numero">1</div><h3>Nos envías tus datos</h3><p>Los servicios y cuánto dura cada uno, el horario de atención, las preguntas que siempre te hacen y qué calendario usar.</p></div>
+      <div class="tarjeta"><div class="numero">2</div><h3>Lo armamos y lo probamos</h3><p>Conectado a la plataforma oficial WhatsApp Business de Meta y a tu Google Calendar. Lo pruebas desde tu propio teléfono antes de que salga en vivo.</p></div>
+      <div class="tarjeta"><div class="numero">3</div><h3>Sale en vivo</h3><p>Tus clientes escriben a tu número de empresa como siempre. Cuando piden hablar con una persona, el asistente se detiene y te avisa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="background:#fff">
+  <div class="envoltura">
+    <h2>Paquetes</h2>
+    <p class="sub">Instalación de pago único. Los costos de mensajes de WhatsApp los cobra Meta directamente a tu cuenta, sin recargos nuestros. Los precios son en dólares (US$).</p>
+    <div class="tres">
+      <div class="tarjeta paquete">
+        <h3>Agenda</h3>
+        <div class="precio">US$300</div>
+        <span>Listo en 5 días</span>
+        <ul>
+          <li>Menú + hasta 15 respuestas a tus preguntas de siempre</li>
+          <li>Agenda en Google Calendar, solo horas realmente libres, hasta 5 servicios</li>
+          <li>Recordatorio el día antes + cancelación por chat</li>
+          <li>Traspaso a una persona, con aviso a tu teléfono</li>
+          <li>Inglés o español</li>
+          <li>Instalación en la plataforma oficial WhatsApp Business</li>
+          <li>2 rondas de cambios</li>
+        </ul>
+        <a class="boton claro" href="https://www.fiverr.com/roberto_mellado/set-up-a-whatsapp-booking-assistant-for-your-dental-clinic-with-reminders">Pedir en Fiverr</a>
+      </div>
+      <div class="tarjeta paquete destacado">
+        <h3>Calendario completo</h3>
+        <div class="precio">US$450</div>
+        <span>Listo en 7 días</span>
+        <ul>
+          <li>Todo lo del paquete Agenda</li>
+          <li>Hasta 10 servicios</li>
+          <li>Sin horas dobles, con el aviso mínimo que tú elijas</li>
+          <li>3 rondas de cambios</li>
+        </ul>
+        <a class="boton" href="https://www.fiverr.com/roberto_mellado/set-up-a-whatsapp-booking-assistant-for-your-dental-clinic-with-reminders">Pedir en Fiverr</a>
+      </div>
+      <div class="tarjeta paquete">
+        <h3>Calendario completo + soporte</h3>
+        <div class="precio">US$600</div>
+        <span>Listo en 7 días</span>
+        <ul>
+          <li>Todo lo del paquete Calendario completo</li>
+          <li>Inglés y español a la vez</li>
+          <li>Hasta 30 respuestas y 20 servicios</li>
+          <li>30 días de cambios y una revisión semanal de que todo funciona</li>
+          <li>Rondas de cambios ilimitadas</li>
+        </ul>
+        <a class="boton claro" href="https://www.fiverr.com/roberto_mellado/set-up-a-whatsapp-booking-assistant-for-your-dental-clinic-with-reminders">Pedir en Fiverr</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="envoltura">
+    <h2>Hecho para negocios que trabajan con horas agendadas</h2>
+    <p class="sub">Si tu día es una lista de citas y tu teléfono está lleno de «¿tienen hora el viernes?», es para ti.</p>
+    <div class="nichos"><span>Clínicas dentales</span><a href="../physio.html"><span>Kinesiología y quiropraxia</span></a><a href="../barbershops.html"><span>Barberías</span></a><span>Peluquerías y salones de uñas</span><a href="../aesthetics.html"><span>Estética y spa</span></a><span>Estudios de tatuajes</span><span>Veterinarias y peluquería canina</span><span>Profesores particulares y coaches</span></div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="envoltura">
+    <h2>Preguntas</h2>
+    <details><summary>¿Pueden bloquear mi número de WhatsApp?</summary><p>Funciona sobre la plataforma oficial WhatsApp Business de Meta, no con un truco de navegador ni una app no oficial, que es lo que hace que bloqueen números. Necesitas una cuenta de Meta Business; te guiamos paso a paso.</p></details>
+    <details><summary>¿Sigo usando mi número?</summary><p>Sí, un número que sea tuyo. Un número que ya está en la app WhatsApp Business se puede pasar a la plataforma; vemos las opciones contigo antes de empezar.</p></details>
+    <details><summary>¿Es una IA que se inventa cosas?</summary><p>No. Responde solo con lo que tú aprobaste y solo ofrece horas que están libres en tu calendario. Lo que no sabe, se lo pasa a una persona.</p></details>
+    <details><summary>¿Cuánto cuesta mantenerlo funcionando?</summary><p>Meta cobra los mensajes directamente a ti. Las respuestas a clientes que escribieron primero tienen un cupo mensual gratis; los recordatorios usan una plantilla «utility» aprobada que Meta cobra por mensaje, bastante menos de un centavo de dólar en EE. UU. y cerca de dos centavos en la mayor parte de Latinoamérica (revisa la lista de precios vigente de Meta para tu país). El asistente corre en un servidor pequeño que dejamos configurado para ti.</p></details>
+    <details><summary>¿Quién lo aloja y recibo el código?</summary><p>Corre en nuestro servidor, incluido en el precio, mientras tu pedido se mantenga vigente. Cada instalación cubre un negocio y un número de WhatsApp. Recibes el asistente funcionando en tu número, no el software ni el servidor.</p></details>
+    <details><summary>¿Y si uso otro calendario?</summary><p>Google Calendar funciona de inmediato. Si usas otro sistema de reservas, dinos cuál antes de pedir y confirmamos si se puede conectar.</p></details>
+  </div>
+</section>
+
+<div class="envoltura">
+  <div class="cierre">
+    <h2>Deja de responder «¿tienen hora el viernes?» a mano.</h2>
+    <p>Prueba la demo de arriba con tus propias preguntas y luego elige un paquete.</p>
+    <a class="boton" href="#packages">Ver paquetes</a>
+  </div>
+</div>
+<footer>AGENDYYY · Asistentes de WhatsApp para negocios con horas agendadas · WhatsApp es una marca de Meta, usada aquí solo para nombrar la plataforma sobre la que funciona el servicio.</footer>
+
+<script type="module">
+import { responder, enZona } from '../kit/bot.mjs';
+
+const CONFIGS = {
+  en: {
+    businessName: 'Bright Smile Dental', language: 'en', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    address: '120 Main St, Suite 4', hoursText: 'Mon–Fri 9:00–18:00 · Sat 9:00–13:00 · Sun closed',
+    hours: { 1: [['09:00', '13:00'], ['14:00', '18:00']], 2: [['09:00', '13:00'], ['14:00', '18:00']], 3: [['09:00', '13:00'], ['14:00', '18:00']], 4: [['09:00', '13:00'], ['14:00', '18:00']], 5: [['09:00', '13:00'], ['14:00', '18:00']], 6: [['09:00', '13:00']] },
+    services: [{ name: 'Check-up & cleaning', minutes: 45, price: '$95' }, { name: 'Teeth whitening', minutes: 60, price: '$250' }, { name: 'Emergency visit', minutes: 30, price: '$120' }],
+    faqs: [
+      { keywords: ['insurance', 'delta', 'aetna', 'cigna'], answer: 'We accept most PPO plans (Delta Dental, Aetna, Cigna, MetLife). Send us your plan name and we\'ll check it for you.' },
+      { keywords: ['parking', 'park'], answer: 'Free parking behind the building, entrance on Oak Street.' },
+      { keywords: ['pay', 'card', 'cash'], answer: 'We take cards, cash and Apple Pay. Payment plans available for whitening.' },
+      { keywords: ['hurt', 'pain', 'scared'], answer: 'Most check-ups are painless, and you can ask for numbing at any time. If you have pain right now, pick "Emergency visit".' },
+    ],
+    minNoticeMinutes: 60, daysShown: 5, maxSlotsShown: 8, humanPauseHours: 12, ownerPhone: 'owner',
+    atajos: ['Hi', 'Do you take insurance?', 'Book an appointment', 'cancel'],
+    placeholder: 'Type a message', aviso: '📲 The owner gets a notice on their phone', otro: 'Ver en español',
+  },
+  es: {
+    businessName: 'Clínica Dental Sonrisa', language: 'es', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    address: 'Av. Providencia 1234, of. 402', hoursText: 'Lun–Vie 9:00–18:00 · Sáb 9:00–13:00 · Dom cerrado',
+    hours: { 1: [['09:00', '13:00'], ['14:00', '18:00']], 2: [['09:00', '13:00'], ['14:00', '18:00']], 3: [['09:00', '13:00'], ['14:00', '18:00']], 4: [['09:00', '13:00'], ['14:00', '18:00']], 5: [['09:00', '13:00'], ['14:00', '18:00']], 6: [['09:00', '13:00']] },
+    services: [{ name: 'Control y limpieza', minutes: 45, price: '$35.000' }, { name: 'Blanqueamiento', minutes: 60, price: '$120.000' }, { name: 'Urgencia', minutes: 30, price: '$40.000' }],
+    faqs: [
+      { keywords: ['fonasa', 'isapre', 'convenio', 'seguro'], answer: 'Tenemos convenio con las principales isapres y atendemos con bono Fonasa en libre elección. Dinos tu previsión y lo revisamos.' },
+      { keywords: ['estacionamiento', 'estacionar'], answer: 'Hay estacionamiento gratis en el subterráneo del edificio.' },
+      { keywords: ['pago', 'tarjeta', 'efectivo', 'cuotas'], answer: 'Aceptamos tarjetas, efectivo y transferencia. Blanqueamiento hasta en 6 cuotas sin interés.' },
+      { keywords: ['duele', 'dolor', 'miedo'], answer: 'Los controles casi nunca duelen y puedes pedir anestesia cuando quieras. Si tienes dolor ahora, elige "Urgencia".' },
+    ],
+    minNoticeMinutes: 60, daysShown: 5, maxSlotsShown: 8, humanPauseHours: 12, ownerPhone: 'owner',
+    atajos: ['Hola', '¿Tienen convenio con isapre?', 'Quiero agendar', 'cancelar'],
+    placeholder: 'Escribe un mensaje', aviso: '📲 Al dueño le llega un aviso al teléfono', otro: 'See it in English',
+  },
+};
+
+const chat = document.getElementById('chat');
+const atajos = document.getElementById('atajos');
+const campo = document.getElementById('texto');
+let idioma = 'es', c, memoria, calendario;
+
+// Calendario de demostración: algunas horas ya tomadas, siempre las mismas para el mismo día.
+function calendarioDemo(conf) {
+  const eventos = [];
+  const hoy = new Date();
+  for (let i = 0; i < 10; i++) {
+    const dia = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i);
+    for (let h = 9; h < 18; h++) {
+      if ((dia.getDate() * 7 + h * 3) % 5 < 2) {
+        const ini = enZona(dia.getFullYear(), dia.getMonth() + 1, dia.getDate(), h, 0, conf.timezone);
+        eventos.push({ id: `d${eventos.length}`, start: ini.toISOString(), end: new Date(ini.getTime() + 3600e3).toISOString() });
+      }
+    }
+  }
+  return {
+    async ocupado(desde, hasta) { return eventos.filter((e) => e.start < hasta && e.end > desde); },
+    async crear(e) { const id = `n${eventos.length}`; eventos.push({ id, start: e.inicio, end: e.fin }); return id; },
+    async borrar(id) { const i = eventos.findIndex((e) => e.id === id); if (i >= 0) eventos.splice(i, 1); },
+  };
+}
+
+function burbuja(texto, quien) {
+  const b = document.createElement('div');
+  b.className = `burbuja ${quien}`;
+  // Negritas de WhatsApp (*así*), con el texto escapado.
+  b.innerHTML = texto.replace(/[&<>]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[x]).replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  chat.append(b);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function mandar(texto) {
+  if (!texto.trim()) return;
+  burbuja(texto, 'yo');
+  const pensando = document.createElement('div');
+  pensando.className = 'escribiendo';
+  pensando.textContent = '…';
+  chat.append(pensando);
+  chat.scrollTop = chat.scrollHeight;
+  const salida = await responder({ tel: 'visita', texto, c, memoria, calendario });
+  await new Promise((r) => setTimeout(r, 550));
+  pensando.remove();
+  for (const s of salida) burbuja(s.a === 'visita' ? s.texto : c.aviso, s.a === 'visita' ? 'ella' : 'aviso');
+  // En la demo la pausa con una persona dura poco, para que se pueda seguir probando.
+  if (memoria.conversaciones.visita?.pausaHasta) memoria.conversaciones.visita.pausaHasta = Date.now() + 4000;
+}
+
+function iniciar() {
+  c = CONFIGS[idioma];
+  memoria = { conversaciones: {}, citas: [] };
+  calendario = calendarioDemo(c);
+  chat.replaceChildren();
+  atajos.replaceChildren(...c.atajos.map((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => mandar(t); return b; }));
+  document.getElementById('nombre-negocio').textContent = c.businessName;
+  document.querySelector('.avatar').textContent = c.businessName[0];
+  campo.placeholder = c.placeholder;
+  document.getElementById('idioma').textContent = c.otro;
+  mandar(idioma === 'en' ? 'Hi' : 'Hola');
+}
+
+document.getElementById('entrada').addEventListener('submit', (e) => { e.preventDefault(); const t = campo.value; campo.value = ''; mandar(t); });
+document.getElementById('idioma').addEventListener('click', (e) => { e.preventDefault(); idioma = idioma === 'en' ? 'es' : 'en'; iniciar(); });
+// «Try the live demo»: el teléfono late, el campo se sacude y un globo dice dónde escribir.
+const guia = document.getElementById('guia');
+let guiaReloj;
+function esconderGuia() { guia.classList.remove('ver'); clearTimeout(guiaReloj); }
+document.getElementById('probar').addEventListener('click', (e) => {
+  e.preventDefault();
+  const tel = document.querySelector('.telefono');
+  const form = document.getElementById('entrada');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tel.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' });
+  for (const el of [tel, form]) { el.classList.remove('llamado'); void el.offsetWidth; el.classList.add('llamado'); }
+  guia.textContent = idioma === 'en' ? 'Type here, like a real chat ↓' : 'Escribe aquí, como en un chat ↓';
+  guia.classList.add('ver');
+  clearTimeout(guiaReloj);
+  guiaReloj = setTimeout(esconderGuia, 7000);
+  setTimeout(() => campo.focus({ preventScroll: true }), quieto ? 0 : 650);
+});
+campo.addEventListener('input', esconderGuia);
+atajos.addEventListener('click', esconderGuia);
+iniciar();
+</script>
+</body>
+</html>

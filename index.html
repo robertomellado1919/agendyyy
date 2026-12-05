@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGENDYYY · WhatsApp that answers itself and fills your calendar</title>
 <meta name="description" content="A WhatsApp assistant for appointment businesses: instant answers 24/7, bookings straight into Google Calendar and reminders that cut no-shows. Built on the official WhatsApp Business API.">
+<link rel="alternate" hreflang="en" href="https://robertomellado1919.github.io/agendyyy/">
+<link rel="alternate" hreflang="es" href="https://robertomellado1919.github.io/agendyyy/es/">
+<link rel="alternate" hreflang="x-default" href="https://robertomellado1919.github.io/agendyyy/">
 <style>
   :root { --verde: #25d366; --oscuro: #0b141a; --tinta: #111b21; --gris: #667781; --fondo: #f4f1ea; --borde: #e3ded3; }
   * { box-sizing: border-box; }
@@ -14,6 +17,9 @@
   header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
   .marca { font-weight: 800; letter-spacing: .04em; font-size: 20px; }
   .marca b { color: var(--verde); }
+  .lenguas { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+  .lenguas a { text-decoration: none; color: var(--gris); }
+  .lenguas a[aria-current] { color: var(--tinta); font-weight: 700; }
   .boton { display: inline-block; background: var(--verde); color: #04210f; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; font-size: 16px; }
   .boton.claro { background: transparent; border: 2px solid var(--tinta); color: var(--tinta); }
   .portada { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
@@ -83,6 +89,7 @@
 <div class="envoltura">
   <header>
     <div class="marca">AGEND<b>YYY</b></div>
+    <nav class="lenguas" aria-label="Language"><a href="./" aria-current="page" hreflang="en" lang="en">English</a><a href="es/" hreflang="es" lang="es">Español</a></nav>
     <a class="boton claro" href="#packages">See packages</a>
   </header>
 
