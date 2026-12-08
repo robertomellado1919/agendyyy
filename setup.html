@@ -79,6 +79,16 @@
         <input id="cerrados" placeholder="2026-12-25, 2027-01-01">
       </fieldset>
 
+      <fieldset id="resenas" hidden>
+        <legend>Google review request (Full calendar and Care)</legend>
+        <label class="fila-check"><input type="checkbox" id="resena-on"> A few hours after a visit, ask the patient if they made it, and if so send them your Google review link</label>
+        <p class="ayuda">Off by default. The assistant writes with a Meta-approved template (Meta bills it to you, like reminders), asks "were you able to make it?" with Yes / No buttons, and only on "yes" sends your link. It never offers anything in exchange for a review (Google forbids it).<br><span lang="es">Pedido de reseña de Google después de la cita (solo si asistió).</span></p>
+        <label for="resena-url">Your Google review link (https://…)</label>
+        <input id="resena-url" placeholder="https://g.page/r/…/review">
+        <label for="resena-horas">Hours after the visit</label>
+        <input id="resena-horas" type="number" min="1" max="24" value="3">
+      </fieldset>
+
       <fieldset>
         <legend>Services</legend>
         <p class="ayuda">How long each one takes decides which times can be booked.</p>
@@ -165,6 +175,9 @@ filaFaq();
 $('mas-servicio').onclick = () => filaServicio();
 $('mas-faq').onclick = () => filaFaq();
 
+// El campo de reseñas solo se ve con el enlace de Full calendar o Care (…/setup.html?plan=full o ?plan=care).
+if (['full', 'care'].includes(new URLSearchParams(location.search).get('plan'))) $('resenas').hidden = false;
+
 function config() {
   const hours = {};
   for (const [d] of DIAS) {
@@ -188,6 +201,7 @@ function config() {
     calendarEmail: $('calendario').value.trim(),
     afterHoursOnly: $('solofuera').checked,
     closedDates: $('cerrados').value.split(/[,;\s]+/).filter(Boolean),
+    ...($('resena-on').checked && !$('resenas').hidden ? { reviewRequest: true, reviewUrl: $('resena-url').value.trim(), reviewDelayHours: Number($('resena-horas').value) || 3, reviewAllowed: true } : {}),
   };
 }
 
