@@ -73,6 +73,10 @@
         <legend>Opening hours</legend>
         <p class="ayuda">Up to two time ranges per day (for a lunch break). Leave a day empty if you're closed.</p>
         <div id="dias"></div>
+        <label class="fila-check"><input type="checkbox" id="solofuera"> Reply only outside opening hours (your staff answers during the day)</label>
+        <p class="ayuda">Off by default. On: during your opening hours the assistant stays quiet so your team answers, but it still sends reminders and handles the replies to them; at night, on days you're closed and on the dates below it answers and books as usual.<br><span lang="es">Contestar solo fuera del horario (de día contesta tu equipo).</span></p>
+        <label for="cerrados">Closed dates, such as holidays (optional: YYYY-MM-DD, comma-separated)</label>
+        <input id="cerrados" placeholder="2026-12-25, 2027-01-01">
       </fieldset>
 
       <fieldset>
@@ -182,6 +186,8 @@ function config() {
     ownerPhone: $('dueno').value.replace(/\D/g, ''), testPhones: $('dueno').value ? [$('dueno').value.replace(/\D/g, '')] : [],
     reminderTemplate: 'appointment_reminder', live: false,
     calendarEmail: $('calendario').value.trim(),
+    afterHoursOnly: $('solofuera').checked,
+    closedDates: $('cerrados').value.split(/[,;\s]+/).filter(Boolean),
   };
 }
 
@@ -228,7 +234,7 @@ $('terminar').addEventListener('click', (e) => {
     // validarConfig habla en español (lo usa también la estación): al cliente se le muestra en inglés.
     const EN = [[/^falta businessName$/, 'Add your business name'], [/^falta timezone$/, 'Pick your time zone'], [/^timezone inválida.*/, 'Pick your time zone'],
       [/^falta al menos un servicio$/, 'Add at least one service'], [/^servicio (\d+) sin nombre$/, 'Service $1 needs a name'], [/^servicio (\d+): minutos entre 5 y 480$/, 'Service $1: minutes between 5 and 480'],
-      [/^falta el horario.*/, 'Add your opening hours'], [/^hours.*/, 'Check your opening hours (opening before closing)'], [/^pregunta (\d+): .*/, 'Question $1 needs keywords and an answer'],
+      [/^falta el horario.*/, 'Add your opening hours'], [/^closedDates: (\S+) .*/, 'Closed date $1 is not valid (use YYYY-MM-DD)'], [/^closedDates .*/, 'Check your closed dates (YYYY-MM-DD, comma-separated)'], [/^hours.*/, 'Check your opening hours (opening before closing)'], [/^pregunta (\d+): .*/, 'Question $1 needs keywords and an answer'],
       [/^ownerPhone: .*/, 'Mobile for notices: numbers only, with country code, no "+"'], [/^testPhones: .*/, 'Mobile for notices: numbers only, with country code, no "+"'], [/^language .*/, 'Pick a language']];
     const ingles = (t) => { for (const [r, x] of EN) if (r.test(t)) return t.replace(r, x); return t; };
     $('errores').style.display = 'block';
